@@ -1,0 +1,14 @@
+Lumen.exe
+WebView2Loader.dll
+*.test
+*.log
+*.zip
+*.pdb
+*.env
+.env
+local-settings*
+settings.json
+Lumen-index.json
+Lumen Backup/
+node_modules/
+package-lock.json

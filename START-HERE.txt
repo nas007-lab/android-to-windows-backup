@@ -1,0 +1,126 @@
+LUMEN   /   USB BACKUP                                      1.2   •   Windows x64
+
+UPDATING FROM AN EARLIER LUMEN VERSION
+
+Close the earlier version. Extract the entire 1.2 package and launch Lumen.exe.
+It reads the same Windows settings, backup folder and index. Keep the existing
+Lumen-index.json so phone paths can be matched to their original files.
+Existing backups require no conversion. Do not run 1.0 with pending deletions.
+
+SELECTING FILES
+
+Click an item to open it. Click its check circle or Select for multi-selection.
+The list and both grid sizes share the selection.
+
+Ctrl+click                       Toggle individual files
+Shift+click                      Select a continuous range
+Ctrl+Shift+click                 Add a range to the selection
+Ctrl+A or Shift+A                Select every filtered result on all pages
+Arrow keys / Shift+arrow         Move focus / extend a range
+Space / Enter                    Toggle the focused item / open it
+Esc or Ctrl+D                    Clear selection
+Delete                           Review the selected files before deleting
+
+The search field keeps its normal typing shortcuts. Changing filters clears
+the selection. Changing pages preserves it.
+
+DELETING FROM BOTH DEVICES
+
+1. Select the files and press Delete. Check the list on the review screen.
+   Every selected PC copy moves out of the library into Recently deleted.
+   Only checked phone paths are eligible for deletion. If several phone files
+   share the same content, review all paths. Extra copies start unchecked.
+   Unchecked phone files can return to the library at the next backup.
+2. Phone deletion may be permanent. Give permission in the dialog and confirm
+   Delete from both, or Move & queue if the phone is disconnected. Uncheck
+   every phone path to move only the PC files.
+3. Approved requests persist when Lumen closes. To process them, open Lumen
+   with the same backup folder and connect the matching phone. Unlock it and
+   select File transfer. This also works with Auto-update turned off. Pending
+   deletions run before the next backup. A paused or unavailable drive needs
+   to be reconnected. Use Retry approved if a USB error interrupted a scan.
+4. Open Recently deleted to check each result, cancel pending requests, or
+   restore a PC copy. A completed phone deletion cannot be undone by restoring
+   the PC file. Stop pauses unprocessed approvals until reconnect. To revoke
+   them, use Cancel pending or Cancel all pending. A sent command may finish.
+5. The PC recovery folder is inside Lumen Backup. Recovery files still use
+   space. After checking the results, use Open recovery folder to manage
+   those copies in File Explorer. Removing a recovery copy prevents restore.
+   The list retains the record even if you manually remove a recovery copy.
+
+Lumen compares the saved phone identity, source path, size, available timestamp
+and SHA-256 contents with the approved request. It also checks the recovery
+copy before sending a non-recursive delete. Missing, changed or ambiguous
+files are left alone. Check the phone after any uncertain USB result. The app
+does not repeat a delete command with an uncertain result automatically.
+Only the paired phone's linked files appear in a review. A PC-only item has
+no matching receipt for that device. Run Update backup first if links are
+missing. Deleting outside Lumen does not trigger deletion on the other device.
+
+FIRST BACKUP
+
+1. Extract the entire ZIP to a folder on your PC. Keep WebView2Loader.dll beside
+   Lumen.exe. Open Lumen.exe as a regular user. No Android app is needed.
+2. Unlock the Android phone and connect a USB data cable. Tap the charging
+   notification and choose File transfer. Wait for the USB connected indicator.
+   With more than one device, check the selected name.
+3. Choose Photos, Videos, Documents or any combination. Change lets you select
+   a parent folder on a local disk or external drive. The default destination
+   is the Lumen Backup folder in your Windows user profile.
+4. Choose Back up all. Keep the phone connected until the run finishes. Open
+   Details to see any errors. Spot-check a few files, including a large video,
+   before relying on your backup. Keep your originals.
+
+NEXT TIME
+
+Update backup skips previously copied files when the source path, size and
+timestamp match and the local content is still indexed and present. It copies
+new or changed files. For an edit that preserves size and timestamp, use Back
+up all to read everything again. That mode also rechecks local file hashes.
+
+After a successful manual run, Auto-update on USB checks the last paired phone
+on connection or app launch while Lumen is running. It works minimized. You
+still need to unlock Android and allow file transfer. Lumen does not install a
+Windows service or start at login. Changing the backup folder requires a new
+manual run. Settings and the last 20 runs stay in %LOCALAPPDATA%\Lumen.
+
+Use Stop before unplugging. If a cable disconnects, reconnect and run Update
+backup. Complete copies remain. A partial file restarts from the beginning.
+If Windows is waiting for the USB driver, Stop may take a moment.
+
+YOUR FILES
+
+Click the destination path to open it. Files are ordinary, unencrypted files
+under Lumen Backup\Files\year\phone folders. Keep Lumen-index.json beside Files.
+If that index is lost, the next backup scans existing files again. The original
+phone path is used for search. Long paths may be shortened on disk. A year is
+estimated from the filename and then the phone's modification or creation
+date. If neither is available, the file is listed under Undated.
+
+Click any item to open it in your default Windows app. Preview support depends
+on installed Windows codecs and thumbnail providers. A file-type icon appears
+when Windows cannot generate a preview. The two grid buttons change tile size.
+The gallery pages through 80 files at a time. This does not cap backup size.
+
+Lumen compares SHA-256 hashes within the selected backup folder. It checks
+the incoming byte count, then reads each new saved file back for verification.
+Identical content appears once, under the first source folder saved. Different
+content with the same filename gets a numbered suffix. Deleting a file on the
+phone leaves the PC copy intact. Phone deletion requires review and approval inside Lumen.
+
+LIMITS AND TROUBLESHOOTING
+
+• Only shared storage exposed by Android over USB is available. App-private
+  folders, Android/data, Android/obb, trash folders, thumbnail caches and
+  cloud-only items are outside the backup. Documents covers common office,
+  PDF, text and e-book formats. This is a media backup, not a phone restore.
+• There is no app storage quota. Drive capacity, file-system limits and USB
+  driver support still apply. Use NTFS or exFAT for large videos. Allow room
+  for the file being transferred, even when it may be a duplicate.
+• If the phone is missing, verify that File Explorer can see its internal
+  storage. Try another data cable or USB port, then reselect File transfer.
+• If WebView2 is missing, use Microsoft's Evergreen Runtime for x64.
+  https://developer.microsoft.com/microsoft-edge/webview2/
+• This is an unsigned Windows build. The engine and the interface were
+  tested with simulated sources. A physical phone transfer and the Windows
+  shell integration still need checking on your device.
