@@ -1,4 +1,4 @@
-# Lumen — USB backup for Android
+# Android to Windows Backup
 
 Lumen is a local Windows desktop app for backing up photos, videos and documents from USB-connected Android phones. It uses Windows Portable Devices (MTP) to copy files directly to a selected local or external drive, verify their contents and organize them by year and source folder. No Android app, cloud account or online storage is required.
 
