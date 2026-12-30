@@ -26,3 +26,7 @@ The app can see only USB-shared storage exposed by the phone, not protected app-
 Lumen's interface and media operations run locally. It does not contain preloaded personal information, phone identifiers, accounts, files, location or private links; no cloud dependency, login or telemetry is part of the application. See [Privacy](PRIVACY.md). The Microsoft WebView2 Runtime is a system dependency governed by Microsoft's own policies.
 
 Read [START-HERE.txt](START-HERE.txt) for detailed operating instructions and [BUILD.md](BUILD.md) for Go build/test instructions. The original source is available for inspection; bundled third-party components retain the licenses in [Notices.txt](Notices.txt).
+
+## AI-assisted development
+
+Developed under human direction with AI assistance from OpenAI ChatGPT and Codex. Project design, decisions and release approval remain human-led.
